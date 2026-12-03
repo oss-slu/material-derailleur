@@ -19,7 +19,7 @@ def main():
         "title": "Strategy Cover Notes",
         "subtitle": "Material Derailleur | BWorks",
         "date": "December 3, 2026",
-        "author": "Prepared for Mathew Shereni • Open Source with SLU",
+        "author": "PREPARE BY MATHEW for OSS-SLU",
         "revision": "Version 1.0",
         "pages": [read("product_cover_note.json"), read("community_cover_note.json")],
     }
