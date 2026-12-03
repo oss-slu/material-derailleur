@@ -1,0 +1,26 @@
+{
+    "kicker": "COVER NOTE / COMMUNITY STRATEGY",
+    "title": "Community strategy cover note",
+    "blocks": [
+        {
+            "type": "p",
+            "text": "December 3, 2026 • Material Derailleur / BWorks • Version 1.0"
+        },
+        {
+            "type": "p",
+            "text": "This strategy develops the earlier working agreement, retrospective findings and contribution guidance into an actionable community plan. It adds a contributor journey, non-code participation, proposed support coverage, a 90-day plan, decision rights and a handoff rehearsal. It distinguishes observed facts, historical reports and new targets."
+        },
+        {
+            "type": "p",
+            "text": "Documented evolution includes clean-checkout setup repairs, a Fall contributor roster, architecture artifacts and continued workflow/UI work. Local Git analysis separates human activity from automation and author aliases. A live sample of three merged human PRs adds response evidence: two other-human reviews and one self-merged PR without an observed other-human reply. This sample cannot establish typical response time."
+        },
+        {
+            "type": "p",
+            "text": "Historical retrospectives repeatedly identified documentation and review timing as concerns; this version makes owners, verification commands, backup coverage and decision triggers explicit. It follows Appendix C section 4, including comparative community analysis and a decision log."
+        },
+        {
+            "type": "p",
+            "text": "No standalone earlier Community Strategy draft, its review comments, raw current survey or Community Building Checkpoint was supplied. These are improvements over available project documentation, not invented claims of draft-feedback resolution. Confirm owner commitments, confidential reporting contacts and BWorks handoff acceptance before final submission."
+        }
+    ]
+}

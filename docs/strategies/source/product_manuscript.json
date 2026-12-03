@@ -1,0 +1,680 @@
+{
+    "filename": "Product_Strategy",
+    "title": "Product Strategy",
+    "subtitle": "Material Derailleur | BWorks",
+    "date": "December 3, 2026",
+    "author": "Prepared for Mathew Shereni • Open Source with SLU",
+    "revision": "Version 1.0 • Local snapshot 6a6e7cb2",
+    "pages": [
+        {
+            "kicker": "01 / STRATEGIC FOUNDATION",
+            "title": "Executive Summary",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "Material Derailleur is an open source donation operations application for Saint Louis BWorks. It connects donor records, donated bikes and computers, item histories, photos and communications. Its purpose is to reduce fragmented tracking and help donors understand what happened to their contributions. BWorks’ public donation information confirms the relevance of bicycles, computers and volunteer participation. [P1, W1]"
+                },
+                {
+                    "type": "p",
+                    "text": "The strategic direction is to make the existing donation journey dependable, then improve inventory visibility and staff efficiency. The checkout contains substantial functionality, including intake, search, barcode support, a donor portal, review queues and scheduled email. However, code review identifies incomplete authorization, inconsistent approval behavior and delivery tracking gaps. These must shape the launch decision. [P3–P8]"
+                },
+                {
+                    "type": "p",
+                    "text": "Over the next 90 days after an agreed handoff, the recommended sequence is: establish reliable access and publication boundaries; pilot a reconciled inventory view with BWorks; then expand adoption when workflow and maintenance evidence support it. A small, supported deployment is the intended first market. Broad nonprofit expansion is deferred."
+                },
+                {
+                    "type": "callout",
+                    "title": "Document control and evidence",
+                    "text": "Version 1.0 • December 3, 2026. Team: Mathew Shereni, Tech Lead; Clarisa Aguayo and Tori Willis, Developers. Source review: local HEAD 6a6e7cb22ab8f691849461912da7c21c831aab19 (November 9). Newer live PR observations concern community activity only. Proposed priorities and targets await stakeholder acceptance; this document does not claim a completed production pilot. [P2]"
+                },
+                {
+                    "type": "p",
+                    "text": "Reading guide: vision and users (2–3); discovery and experiments (4–5); market and positioning (6); roadmap (7); architecture (8); adoption and metrics (9–10); risks and open questions (11); research and decision log (12–13). The structure follows Appendix C §3. [T1]"
+                }
+            ]
+        },
+        {
+            "kicker": "02 / PRODUCT VISION",
+            "title": "Product Vision",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Vision Statement"
+                },
+                {
+                    "type": "p",
+                    "text": "Within one to two years, BWorks can reliably trace a donated item from intake to its final disposition, while staff spend less time reconciling records and donors can understand approved progress without asking for routine updates."
+                },
+                {
+                    "type": "h2",
+                    "text": "Mission"
+                },
+                {
+                    "type": "p",
+                    "text": "Give BWorks staff and volunteers a practical shared record of material donations and give donors appropriate visibility into those donations."
+                },
+                {
+                    "type": "h2",
+                    "text": "Problem Statement"
+                },
+                {
+                    "type": "p",
+                    "text": "The prior strategy describes donation information spread across paper, spreadsheets and email, with limited visibility into stock and donor outcomes. Client summaries emphasize fast status/photo entry, internal versus donor-facing updates, tiered access and controlled email frequency. These are recorded needs; their frequency and current time cost have not been measured in the inspected evidence. [P1]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Success Criteria"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Trust: all defined unauthorized-role and cross-donor acceptance cases are denied; rejected changes do not alter published item state. Treat any failure as a release blocker.",
+                        "Operational usefulness: at least 29 of 30 sampled physical items agree with the system on identity, status and category during two consecutive pilot checks. Sample and discrepancy handling are specified before testing.",
+                        "Efficiency: after a baseline of ten representative tasks per workflow, reduce median intake/update time by at least 20% without increasing corrections. This is a proposed pilot threshold, not a result.",
+                        "Continuity: an incoming maintainer independently completes setup, a synthetic donation/review journey and an isolated restore rehearsal, with a named backup available."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Strategic Principles"
+                },
+                {
+                    "type": "p",
+                    "text": "Protect donor trust before adding reach. Keep core intake usable without AI. Prefer improvements to the current item model over parallel inventory systems. Use small, reversible releases and publish the evidence behind important choices. The earlier 40% administrative-time reduction remains a long-term aspiration until a baseline and comparable observations exist. [P1]"
+                }
+            ]
+        },
+        {
+            "kicker": "03 / USER UNDERSTANDING",
+            "title": "User Research and Needs",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Target Users and User Personas"
+                },
+                {
+                    "type": "p",
+                    "text": "Primary users are BWorks staff and volunteers handling intake, storage, refurbishment and disposition. Reviewers and administrators control access and donor publication. Secondary users are donors; future maintainers are operational stakeholders. These role personas synthesize existing descriptions and recorded requirements; they are not newly interviewed individuals. [P1]"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Persona / background",
+                        "Goal and frustration",
+                        "Product response"
+                    ],
+                    "rows": [
+                        [
+                            "Intake volunteer\nWorks amid physical donations; technical experience varies.",
+                            "Identify and record items quickly. Repeated entry, photo transfer and searching interrupt the physical workflow.",
+                            "Barcode/exact-ID lookup, focused forms, clear validation and phone-friendly photo entry."
+                        ],
+                        [
+                            "Reviewer / administrator\nAccountable for records and communications.",
+                            "Control publication and permissions. Pending changes and notification meaning are unclear.",
+                            "Explicit review state, current-role authorization and a manageable approval queue."
+                        ],
+                        [
+                            "Material donor\nOccasional portal user with varied digital confidence.",
+                            "Find their item and understand its progress. Account friction and excessive or unclear updates reduce value.",
+                            "Own-item history, plain-language statuses, accessible login and agreed email preferences."
+                        ],
+                        [
+                            "Incoming maintainer\nStudent or volunteer inheriting the service.",
+                            "Operate and change it safely. Setup inconsistencies and undocumented decisions consume capacity.",
+                            "Reproducible environment, architecture map, acceptance script and named integration owners."
+                        ]
+                    ],
+                    "widths": [0.25, 0.37, 0.38]
+                },
+                {
+                    "type": "h2",
+                    "text": "User Needs and Pain Points"
+                },
+                {
+                    "type": "p",
+                    "text": "The central needs are fast handling during high-volume intake, trustworthy item state, an intentional boundary between internal work and donor communications, and practical inventory visibility. The inventory request appears in recorded demo feedback. Importance is supported by client summaries; donor comprehension, accessibility barriers and willingness to use the portal still require direct observation. [P1]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Research Methods"
+                },
+                {
+                    "type": "p",
+                    "text": "Reviewed: recorded client requirement/demo summaries, the reported BWorks site visit, prior product documentation, sprint metrics, source code and tests, and official descriptions of two alternatives. Not available: raw interview transcripts, donor research, production analytics, task-time baselines or independently verified feedback outcomes. The February 19 demo precedes a February 28 “first formal meeting” in the compiled notes, so their sequence needs reconciliation. [P1, P10, W2–W3]"
+                }
+            ]
+        },
+        {
+            "kicker": "04 / CONTINUOUS DISCOVERY",
+            "title": "Opportunity Solution Tree",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "The tree below reconstructs a strategy from recorded needs; no prior tree artifact was found. It connects an intended outcome to opportunities, competing solution options and assumption tests. Product Talk’s approach informs the separation of opportunities from solutions. The proposed experiments have not been run for this document. [P1, W4]"
+                },
+                {
+                    "type": "image",
+                    "path": "source/opportunity_tree.png",
+                    "caption": "Figure 1. Proposed opportunity tree. Client summaries support the opportunities; the exact branches, options and tests are a new strategic synthesis.",
+                    "width_inches": 7.1
+                },
+                {
+                    "type": "h2",
+                    "text": "How to Use the Tree"
+                },
+                {
+                    "type": "p",
+                    "text": "Choose the opportunity with the greatest demonstrated harm or recurring effort, then test the riskiest assumption before committing to a broad feature. For example, inventory counts are useful only if status definitions and publication behavior produce trustworthy records. The current approval mismatch therefore precedes dashboard expansion. [P4]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Continuous Discovery Rhythm"
+                },
+                {
+                    "type": "p",
+                    "text": "Propose one 30-minute client workflow review every two-week sprint, one observed staff task and one donor or volunteer feedback conversation when available. Record the participant’s role, consent, date, observation, interpretation and resulting decision in a dated research note. Update the tree and decision log at sprint review. Absence of new evidence should reduce confidence, rather than being recorded as validation."
+                }
+            ]
+        },
+        {
+            "kicker": "05 / LEARNING AND ALIGNMENT",
+            "title": "Experimental Learnings and Stakeholder Alignment",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "What Has Been Learned"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Evidence / activity",
+                        "What worked or failed",
+                        "Strategic consequence"
+                    ],
+                    "rows": [
+                        [
+                            "Client demos and site visit, repository-reported. [P1]",
+                            "Inventory was requested; high-volume updates and controlled communication emerged as priorities. Raw observations and recordings were not examined.",
+                            "Prioritize workflow reliability and inventory evidence; do not infer measured satisfaction or donor retention."
+                        ],
+                        [
+                            "Sprint 3–4 report, April 2026. [P10]",
+                            "Reports 53 passing tests and 26% backend / 42.08% frontend statement coverage at that time. It identifies documentation and service coverage gaps.",
+                            "Use historical results as context. Require a fresh release run; test presence and coverage do not establish current production behavior."
+                        ],
+                        [
+                            "Current code and checked-in tests. [P4–P8]",
+                            "Scheduling and basic CSV checks exist. Approval writes are separate; UI filtering hides data still returned by the donor API; CSV imports restore only a subset.",
+                            "Use failure-path and permission checks as release evidence. Do not equate a successful submission with correct publication or delivery."
+                        ]
+                    ],
+                    "widths": [0.25, 0.38, 0.37]
+                },
+                {
+                    "type": "h2",
+                    "text": "Next Assumption Tests — Proposed"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Workflow test: observe at least three staff/volunteer participants completing ten intake or update tasks in total per workflow. Capture completion, elapsed time, corrections and photo failures; compare a focused form against the existing flow.",
+                        "Inventory test: reconcile 30 items spanning available categories and statuses; inspect every mismatch. Stop dashboard rollout when status semantics cannot explain the counts.",
+                        "Donor test: five consenting donors find their own item and explain its status. Aim for four completing unaided. Test internal updates and email frequency using synthetic examples."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Stakeholder Alignment"
+                },
+                {
+                    "type": "p",
+                    "text": "BWorks confirms workflow meaning, visibility, notification policy and pilot acceptance. Maintainers own technical feasibility, data integrity and release evidence. Contributors inform usability and maintenance burden; program staff support continuity and assessment. The Tech Lead records disagreements, options and acceptance in one decision log. No new approval or strategy-draft feedback is asserted here."
+                }
+            ]
+        },
+        {
+            "kicker": "06 / MARKET AND POSITIONING",
+            "title": "Market and Competitive Analysis",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Existing Solutions"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Alternative",
+                        "Strength / limitation for this decision",
+                        "Material Derailleur’s position"
+                    ],
+                    "rows": [
+                        [
+                            "Spreadsheets and paper",
+                            "Familiar and adaptable, according to prior project documentation; maintaining related item histories and donor communications requires manual process discipline. [P1]",
+                            "One connected record for items, donor ownership and approved communication. Must demonstrate lower effort before replacing familiar tools."
+                        ],
+                        [
+                            "Snipe-IT",
+                            "Official product documentation includes asset history, check-in/out, custom fields and barcode/QR support. Its documented emphasis is asset management. [W2]",
+                            "Evaluate whether configuring an established asset tool plus donor communication costs less than maintaining this application. A donor journey specific to BWorks is the proposed differentiator."
+                        ],
+                        [
+                            "CiviCRM",
+                            "Official materials describe nonprofit relationship management and contacts with contribution/activity histories. Fit to the required physical-item review journey was not tested. [W3]",
+                            "Keep material-item operations focused; consider future interoperability if BWorks needs broader constituent management. Avoid rebuilding an entire CRM."
+                        ]
+                    ],
+                    "widths": [0.18, 0.43, 0.39]
+                },
+                {
+                    "type": "h2",
+                    "text": "Market Opportunity"
+                },
+                {
+                    "type": "p",
+                    "text": "The immediate opportunity is a specific BWorks operational need, supported by recorded requests for inventory and communication improvements. Existing software and a multi-semester project provide a starting point, while student turnover makes a coherent handoff urgent. There is no researched market-size estimate, willingness-to-pay study or evidence of demand from additional organizations. Adoption by BWorks is the first test of value. [P1–P2]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Product Positioning — Value Proposition"
+                },
+                {
+                    "type": "p",
+                    "text": "For BWorks staff who need to track material donations and communicate useful progress, Material Derailleur is a donation operations tool that connects each item with its donor, working history and intended communications. Its proposed advantage is close fit to BWorks’ physical workflow and shared stewardship of an open source codebase. That advantage must be weighed against the maintenance responsibility of custom software."
+                },
+                {
+                    "type": "h2",
+                    "text": "Key Features and Benefits"
+                },
+                {
+                    "type": "p",
+                    "text": "Intake and searchable item records reduce record hunting; barcode support ties physical items to records; reviewable histories support appropriate donor communication; typed attributes enable useful category filtering; donor self-service can reduce routine inquiries. These features exist in the checkout, but their business benefits remain pilot hypotheses. [P3–P8]"
+                }
+            ]
+        },
+        {
+            "kicker": "07 / PRODUCT DIRECTION",
+            "title": "Product Roadmap",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Current Release — Launch Sprint / Sprint 7 Review"
+                },
+                {
+                    "type": "p",
+                    "text": "Theme: make existing capabilities reviewable and safe to adopt. Implemented in the inspected checkout: donor/item/program management, status histories, photo storage, role/account administration, barcode lookup/printing, filtering, CSV interchange and optional AI tagging. Bulk approval supports scheduled email and an in-process poller. This is an implementation inventory, not a claim of release acceptance. [P3–P8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Next Release — Proposed, Days 1–30 After Handoff"
+                },
+                {
+                    "type": "p",
+                    "text": "Theme: dependable records and access. The Tech Lead and a second reviewer complete route/ownership checks; BWorks confirms internal/published status rules and email preferences. Stage proposed changes, apply approval atomically and retain rejection history if BWorks accepts that model. Establish observable notification outcomes and rehearse deployment/restore. Gate: all release-blocking acceptance cases pass. [P4–P6, P9]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Future — Proposed, Days 31–90"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Window / owner",
+                        "Planned outcome",
+                        "Evidence to proceed"
+                    ],
+                    "rows": [
+                        [
+                            "Days 31–60\nProduct lead + BWorks",
+                            "Inventory counts by agreed category/status using existing items and attributes; sample reconciliation; focused staff workflow improvements.",
+                            "Trustworthy source records; two pilot checks with ≥29/30 agreement; no critical access/publication defects."
+                        ],
+                        [
+                            "Days 61–90\nMaintainer pair + client",
+                            "Extend pilot to the agreed staff group; donor task testing; reliable notification retry/claim behavior; evaluate optional AI efficiency.",
+                            "Task completion and support load acceptable; owner and recovery process confirmed; BWorks records acceptance."
+                        ]
+                    ],
+                    "widths": [0.22, 0.43, 0.35]
+                },
+                {
+                    "type": "h2",
+                    "text": "Not on Roadmap (and Why)"
+                },
+                {
+                    "type": "p",
+                    "text": "Multi-organization tenancy and broad public expansion introduce access, hosting and support complexity before one organization’s outcomes are proven. General CRM, automated tax receipts and native mobile apps exceed the present core need and maintenance capacity. A microservice rewrite would add operations without demonstrated scale pressure. Low-stock alerts, QR migration and advanced analytics remain discovery candidates until inventory definitions and demand justify them."
+                },
+                {
+                    "type": "callout",
+                    "title": "Capacity and prioritization",
+                    "text": "The 90-day sequence assumes an incoming team is assigned; dates begin at accepted handoff, not on submission day. Protect critical correctness work first. Rank other work by client-observed frequency, effect on task success, evidence confidence and maintenance cost. Record the rationale and one condition that would change the choice. Reduce scope if the team cannot support the release."
+                }
+            ]
+        },
+        {
+            "kicker": "08 / TECHNICAL FOUNDATION",
+            "title": "Technical Approach",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Architecture Overview"
+                },
+                {
+                    "type": "p",
+                    "text": "A React browser application calls a TypeScript/Express API. Prisma accesses PostgreSQL. Images use Azure Blob Storage or a local adapter; Nodemailer supplies SMTP messages; Gemini optionally enriches item metadata. Docker Compose supports local development. The schema contains User, Donor, Program, DonatedItem, DonatedItemStatus and ItemAttribute. [P3, P7–P9]"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Choice / constraint",
+                        "User value",
+                        "Trade-off and direction"
+                    ],
+                    "rows": [
+                        [
+                            "One API and relational data model",
+                            "A small team can understand a donation end to end, with ownership, program and history relationships in one database.",
+                            "Route handlers mix integration and persistence logic. Extract focused services as reliability work requires; keep deployment simple."
+                        ],
+                        [
+                            "Typed item attributes + JSON AI metadata",
+                            "Bike/computer details support useful filtering without a separate inventory system.",
+                            "Flexible values need validation and a shared vocabulary. AI tags must remain separate from verified staff data."
+                        ],
+                        [
+                            "User and Donor matched by email",
+                            "Provides a working donor lookup with separate account/profile records.",
+                            "No foreign key enforces the relationship. Fail closed for missing profiles; consider explicit account links with a migration plan."
+                        ],
+                        [
+                            "External photos, email and optional AI",
+                            "Photos explain progress; notifications reduce manual communication; AI may reduce entry effort.",
+                            "External latency, outages and costs affect operations. Preserve manual intake, bound requests and separate delivery outcomes from business state."
+                        ]
+                    ],
+                    "widths": [0.23, 0.34, 0.43]
+                },
+                {
+                    "type": "h2",
+                    "text": "Technical Constraints"
+                },
+                {
+                    "type": "p",
+                    "text": "The checked-in Docker services run development commands; the AWS scaffold uses a different database approach and does not prove a working production deployment. Barcode scanning needs a secure browser context. Local image URLs lack a matching static mount in the inspected API. These constraints shape onboarding, HTTPS, media checks and environment validation before a client pilot. [P7, P9]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Technical Risks and Proposed Design"
+                },
+                {
+                    "type": "p",
+                    "text": "The October design packet proposes staged review, atomic changes, retained rejections and a durable notification outbox. Those changes remain proposals. Later scheduling code adds useful capability without fully supplying idempotency, worker coordination or delivery observability. A worker/outbox adds operational cost; introduce it with explicit ownership and monitoring when approved notification reliability requires it. [P4–P6, P9]"
+                }
+            ]
+        },
+        {
+            "kicker": "09 / IMPLEMENTATION REALITY",
+            "title": "Go-to-Market and Adoption",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Launch Plan"
+                },
+                {
+                    "type": "p",
+                    "text": "Use a client-led pilot with BWorks as the first adopter. The Tech Lead agrees a bounded group, item categories and support contact with the client. Invite staff directly through existing client communication; use BWorks-controlled channels for donor invitations only after donor tasks and publication checks pass. There is no assumed advertising spend or broad public launch."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Prepare: agree pilot scope, status definitions, acceptance cases, current baseline and notification policy. Use synthetic records for training; prepare a database/media backup and rehearse recovery in isolation.",
+                        "Rehearse: create a donor and item, print/scan its identifier, update status/photos, reject and approve examples, then inspect API and donor views. Exercise a suspended account, a second donor and a missing donor profile.",
+                        "Pilot: run for two weeks with an agreed staff group and, when authorized, five consenting donors. Compare system records with physical items and record support requests and task outcomes.",
+                        "Expand: BWorks accepts the evidence and named maintainers accept support responsibility. Otherwise retain the bounded pilot, record blockers and adjust scope."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "User Onboarding"
+                },
+                {
+                    "type": "p",
+                    "text": "Staff receive a 30-minute demonstration and a one-page intake/update guide with screenshots of the release actually used. Reviewers receive a separate explanation of internal versus published state, rejection effects and email scheduling. Donors get a short account/history guide in plain language. Check phone use, keyboard navigation, readable labels, errors and recovery. Do not require users to understand the system’s AI or infrastructure."
+                },
+                {
+                    "type": "h2",
+                    "text": "Data Migration and Recovery"
+                },
+                {
+                    "type": "p",
+                    "text": "CSV tools support migration/interchange, with partial success and row errors. They do not restore full history, media or every attribute; the current import also applies fixed item defaults. Preview mappings, import a small sample, reconcile it and back up the database/media before any larger import. Use a PostgreSQL backup plus a coordinated media copy for recovery, then verify restored relationships. Never treat CSV export as full disaster recovery. [P8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Launch Decision"
+                },
+                {
+                    "type": "p",
+                    "text": "BWorks owns workflow acceptance; maintainers own technical readiness; program staff confirm continuity support. The evidence packet should include the released SHA, test results, pilot observations, known limitations, integration owners and restore record. A feature-complete label or earlier passing test report cannot substitute for this record."
+                }
+            ]
+        },
+        {
+            "kicker": "10 / OUTCOME MEASUREMENT",
+            "title": "Go-to-Market and Adoption — Success Metrics",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "All thresholds below are proposed acceptance targets. No current production baseline was found. Collect only the operational information needed for the pilot, keep participant details out of public issues and use aggregate results in shared reports."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Metric / definition",
+                        "Baseline and target",
+                        "Owner / review"
+                    ],
+                    "rows": [
+                        [
+                            "Intake / update time\nMedian elapsed minutes per completed task, reported separately by workflow; record corrections.",
+                            "Unknown. Observe ten representative tasks/workflow before and after changes; aim for ≥20% lower median with no correction increase.",
+                            "Product lead + staff champion; each pilot week."
+                        ],
+                        [
+                            "Inventory agreement\nSampled items matching identity, status and category ÷ items checked.",
+                            "Unknown. Sample 30 physical items per check; ≥29/30 agreement in two consecutive checks. Investigate every mismatch.",
+                            "BWorks inventory champion; weekly pilot checks."
+                        ],
+                        [
+                            "Publication and ownership correctness\nPassed role, ownership, rejection and internal-visibility acceptance cases.",
+                            "Code gaps observed; no executed baseline. Require 100% of the agreed critical cases; any failure blocks expansion.",
+                            "Technical lead + independent reviewer; every release."
+                        ],
+                        [
+                            "Notification outcome\nAccepted intended messages with recorded SMTP outcome; failures, duplicates and missing jobs separately.",
+                            "Delivery baseline unavailable. Record every attempted outcome; zero duplicate sends in controlled retry/concurrency tests; failed jobs visible and recoverable. SMTP acceptance is not inbox delivery.",
+                            "Integration owner; daily during pilot, weekly thereafter."
+                        ],
+                        [
+                            "Donor self-service\nParticipants finding their item and explaining the latest approved status unaided.",
+                            "Unknown. Proposed first test: ≥4 of 5 consenting donors; report sample size and observed barriers.",
+                            "Product lead; before wider invitations."
+                        ],
+                        [
+                            "Maintenance readiness\nNew maintainer completes setup and recovery acceptance checklist.",
+                            "Not measured. One independent rehearsal plus named backup; record blockers and time rather than assume setup speed.",
+                            "Outgoing/incoming leads; at handoff."
+                        ]
+                    ],
+                    "widths": [0.29, 0.49, 0.22]
+                },
+                {
+                    "type": "h2",
+                    "text": "Interpretation and Decisions"
+                },
+                {
+                    "type": "p",
+                    "text": "Release readiness is determined by critical cases and recovery evidence. Task-time improvement alone cannot justify weaker data quality. Review the pilot at each sprint boundary: continue, narrow, revise or stop, with reasons. If inventory disagreement persists, fix state semantics before adding analytics. If donor task success is low, improve the portal before inviting more donors. Track repeat giving only after a suitable baseline and observation period; do not attribute any change to the product without supporting evidence."
+                }
+            ]
+        },
+        {
+            "kicker": "11 / RISKS AND DECISIONS",
+            "title": "Risks and Mitigation",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "Impact and probability ratings are qualitative planning judgments from source review, not measured incident rates."
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Risk / impact / probability",
+                        "Mitigation and acceptance evidence",
+                        "Proposed owner"
+                    ],
+                    "rows": [
+                        [
+                            "Unauthorized or cross-donor access\nHigh / High",
+                            "Guard all mutations; validate token purpose and current ACTIVE account/role; fail closed on missing profile; exercise denied-role and ownership cases. [P4–P5]",
+                            "Technical lead + security reviewer"
+                        ],
+                        [
+                            "Published state disagrees with review history\nHigh / High",
+                            "Agree semantics; stage updates; approve atomically; retain rejection and actor identity; verify rollback and failure cases. [P4]",
+                            "Backend maintainer + BWorks"
+                        ],
+                        [
+                            "Missing, duplicate or unwanted email\nHigh / Medium",
+                            "Confirm preferences for receipts/status updates; persist send outcomes; coordinate claims/retries; test failure/restart paths and individual/bulk consistency. [P6]",
+                            "Integration owner"
+                        ],
+                        [
+                            "Deployment, media or data loss\nHigh / Medium",
+                            "Validate actual hosting/HTTPS/media paths; back up PostgreSQL and media; restore into isolation; retire obsolete workflows and remediate exposed tracked credentials without publishing values. [P9]",
+                            "Release owner"
+                        ],
+                        [
+                            "Poor adoption or insufficient maintenance\nHigh / Medium",
+                            "Observe staff work, keep pilot bounded, appoint two maintainers, document support windows and reduce roadmap when capacity falls.",
+                            "Product lead + program staff"
+                        ],
+                        [
+                            "AI errors or misleading confidence\nMedium / Medium",
+                            "Keep human confirmation and manual entry; assess whether suggestions save time; fixed metadata confidence values are not calibrated accuracy. [P7]",
+                            "Feature maintainer"
+                        ]
+                    ],
+                    "widths": [0.29, 0.52, 0.19]
+                },
+                {
+                    "type": "h2",
+                    "text": "Open Questions"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "BWorks: should approval gate item state, donor publication, notifications or all three? How should rejected and legacy pending updates be retained?",
+                        "BWorks: which status vocabulary includes storage, refurbishment, donation and sale; how do multi-quantity records map to physical units?",
+                        "Client + maintainers: what notification preference and frequency rules apply, and who owns production hosting, account recovery, costs and restore testing?",
+                        "Product lead: what current staff baseline, donor observations and draft feedback can be attached to strengthen the evidence?"
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Resolve the first three questions before pilot expansion. Record owner, decision date, rationale and implications in the log. Current sources do not establish that the proposed direction has received fresh stakeholder sign-off."
+                }
+            ]
+        },
+        {
+            "kicker": "12 / APPENDIX",
+            "title": "Appendix — Research Data and Decision Log",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Research Data and Evidence Status"
+                },
+                {
+                    "type": "p",
+                    "text": "Source references use the inspected local revision 6a6e7cb22ab8f691849461912da7c21c831aab19 unless marked external. The GitHub source root is https://github.com/oss-slu/material-derailleur/tree/6a6e7cb22ab8f691849461912da7c21c831aab19. Repository-reported meetings and metrics are attributed summaries; recordings, surveys and production analytics were not inspected."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[P1] Material_Donor_Documentation.md: §§1, 4, 7, 9–11. Prior strategy, February client requirements, demos, retrospective, site visit and historical metrics. Meeting chronology is inconsistent; no unprovided transcript or survey is inferred.",
+                        "[P2] CONTRIBUTORS.md: Fall 2026 roster; .github/CODEOWNERS: configured owner. Spring documentation names a different developer roster and is treated historically.",
+                        "[P3] server/prisma/schema.prisma; client-app/src/App.js; client-app/src/Components/DonatedItemsList.tsx: item attributes, search/filter/scanner and routes. client-app/src/constants/Enums.ts includes five status choices; the database stores strings.",
+                        "[P4] server/src/routes/donatedItemStatusRoutes.ts: submission, bulk/single approval and denial; server/src/routes/donorRoutes.ts: /me; client-app/src/Components/DonorDonations.tsx: approval filtering.",
+                        "[P5] server/src/routes/routeProtection.ts: authenticateUser; donatedItemRoutes.ts: PUT/DELETE item; donorRoutes.ts: donor edit; programRoutes.ts: program edit. Guard presence and semantics require route-by-route review.",
+                        "[P6] server/src/services/emailService.ts: processScheduledDonationEmails, sendDonationUpdateEmail; server/src/index.ts: 60-second poller; server/prisma/migrations/20261005062835_add_scheduled_status_emails/.",
+                        "[P7] server/src/services/imageAnalysisService.ts; donatedItemService.ts; donatedItemRoutes.ts: intake, receipt and optional analysis. Manual entry and analysis failure behavior inform the AI direction."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Decision Log — Proposed on December 3, 2026"
+                },
+                {
+                    "type": "table",
+                    "headers": ["Decision", "Reason / revisit condition"],
+                    "rows": [
+                        [
+                            "D1: Reliability before wider adoption",
+                            "Review and access gaps threaten the core trust promise. Revisit after critical acceptance evidence is recorded."
+                        ],
+                        [
+                            "D2: Inventory on existing item/attribute model",
+                            "Avoid duplicate records and unnecessary services. Revisit if agreed inventory units cannot be represented."
+                        ],
+                        [
+                            "D3: Pilot BWorks before expansion",
+                            "Demand and maintenance capacity elsewhere are unvalidated. Revisit after sustained client usage and an assigned support team."
+                        ],
+                        [
+                            "D4: AI remains optional",
+                            "No measured accuracy or time saving establishes necessity. Revisit after a consented task comparison shows benefit."
+                        ]
+                    ],
+                    "widths": [0.36, 0.64]
+                }
+            ]
+        },
+        {
+            "kicker": "13 / APPENDIX",
+            "title": "Appendix — Sources and Handoff Guidance",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Remaining Research and Technical Sources"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[P8] server/src/routes/importExportRoutes.ts; server/src/__tests__/importExport.test.ts; donatedItemStatus.test.ts; emailService.test.ts. CSV limitations and mocked checks. Test files were inspected; application tests were not executed for this documentation task.",
+                        "[P9] README.md; docker-compose.yml; server/Dockerfile; client-app/Dockerfile; InfrastructureCode/iac.yaml; docs/system-designs/01-system-architecture.md and 04-proposed-design.md. The October packet describes an earlier snapshot; current scheduling code takes precedence where it differs.",
+                        "[P10] docs/metrics-report-sprint3-4.md: March 5–April 5, 2026 report. Test counts/coverage and reported lessons are historical, not fresh measurements.",
+                        "[W1] Saint Louis BWorks, “How and What to Donate”: https://www.bworks.org/donate/ (accessed December 3, 2026).",
+                        "[W2] Snipe-IT, official product features: https://snipeitapp.com/product (accessed December 3, 2026). Product fit assessment here is an inference, not a hands-on evaluation.",
+                        "[W3] CiviCRM, About: https://civicrm.org/about and Contacts user guide: https://docs.civicrm.org/user/en/latest/organising-your-data/contacts/ (accessed December 3, 2026).",
+                        "[W4] Product Talk, “Discovering Solutions”: https://www.producttalk.org/discovering-solutions/ (accessed December 3, 2026). Used to frame outcome/opportunity/solution/assumption distinctions.",
+                        "[T1] Open Source with SLU, Appendix C §3, “Product Strategy Document”: https://github.com/oss-slu/handbook_tech_lead/blob/main/C.%20Templates.md; retrieved file blob 10512f3d4da5296947b3e63fd44e644474b98b5c. Also assessed against the supplied Product Strategy.pdf rubric."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Future Tech Lead: First Actions"
+                },
+                {
+                    "type": "p",
+                    "text": "Read the current architecture and proposed workflow, refresh this document against the incoming release SHA, then resolve the publication and notification questions with BWorks. Convert approved decisions into small issues with acceptance cases and owners. Run service tests using npm test --prefix server and npm test --prefix client-app; use npm run prettier:check at the root. Record the environment and results rather than inheriting historical pass claims."
+                },
+                {
+                    "type": "p",
+                    "text": "Accept handoff only after the incoming lead demonstrates setup, restore, donor ownership checks and one review/notification scenario. Keep an integration-owner register for database, media, SMTP, optional Gemini and hosting; transfer access through the organization’s approved private process. Record remaining defects and the next discovery appointment."
+                }
+            ]
+        }
+    ]
+}

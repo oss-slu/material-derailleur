@@ -1,0 +1,746 @@
+{
+    "filename": "Community_Strategy",
+    "title": "Community Strategy",
+    "subtitle": "Material Derailleur | BWorks",
+    "date": "December 3, 2026",
+    "author": "Prepared for Mathew Shereni • Open Source with SLU",
+    "revision": "Version 1.0 • Local snapshot 6a6e7cb2",
+    "pages": [
+        {
+            "kicker": "01 / STRATEGIC FOUNDATION",
+            "title": "A community that can carry the product forward",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Executive Summary"
+                },
+                {
+                    "type": "p",
+                    "text": "Material Derailleur serves BWorks staff and donors through donation intake, item histories, photos and communication. Its open source community must preserve operational knowledge across student cohorts while welcoming people who do not write code. The immediate priority is reliable stewardship: clear entry points, thoughtful review, accountable support and a rehearsed handoff."
+                },
+                {
+                    "type": "p",
+                    "text": "This strategy draws on contribution and conduct guides, historical client engagement and retrospectives, local Git history, and a bounded live sample of three human-authored pull requests. The Fall roster names Mathew Shereni, Clarisa Aguayo and Tori Willis. One configured CODEOWNERS reviewer creates a succession concern. Historical survey and response figures are attributed reports, not current measurements. [C1–C5]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Community Vision • Vision Statement"
+                },
+                {
+                    "type": "p",
+                    "text": "Within one to two years, BWorks and successive maintainers can improve donation workflows together, supported by two capable maintainers, accessible participation and documented decisions."
+                },
+                {
+                    "type": "h2",
+                    "text": "Community Goals"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Establish two consenting maintainers and a named triage backup before the outgoing cohort leaves.",
+                        "Within 90 days, help two newcomers complete useful contributions, including at least one non-code contribution.",
+                        "Target substantive human responses within three working days within a shared five-hour weekly capacity."
+                    ]
+                },
+                {
+                    "type": "callout",
+                    "title": "Status and scope",
+                    "text": "December 3, 2026 • Version 1.0 • Proposed commitments require owner acceptance. Local findings refer to 6a6e7cb2; live PR evidence extends beyond that snapshot."
+                }
+            ]
+        },
+        {
+            "kicker": "02 / COMMUNITY UNDERSTANDING",
+            "title": "Welcome people through useful work",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Target Community Members • Contributor Personas"
+                },
+                {
+                    "type": "p",
+                    "text": "These role-based personas are planning tools derived from the project context, not additional interviewed individuals. Recruit for the skills needed to improve product safety, usability and continuity. [C1, C2]"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "First-time student contributor: motivated by learning and nonprofit impact; needs a small task, synthetic data and a mentor. Barriers include unfamiliar Git workflows and external integrations. Offer a 30-minute orientation, one scoped issue and a named reviewer.",
+                        "Experienced or returning developer: wants meaningful work and confidence in changes; needs architecture, expected behavior and reliable checks. Barriers include documentation drift and hidden operational knowledge. Offer an architecture walkthrough, decision records and gradual review responsibility.",
+                        "Documentation, design or accessibility contributor: brings writing, testing or usability experience; needs a browser-based task without cloud setup. Offer synthetic screenshots, a plain-language checklist and a maintainer who converts observations into tracked work."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "User Personas"
+                },
+                {
+                    "type": "p",
+                    "text": "BWorks staff and volunteers need fast intake, clear access tiers and controlled donor communication. Donors need understandable item histories and privacy. Invite staff to workflow demonstrations and donors to optional, consented usability feedback. Neither group must use GitHub: the client liaison translates findings into issues and returns the decision to participants. [C2]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Success Metrics"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Measure and current evidence",
+                        "Proposed 90-day target"
+                    ],
+                    "rows": [
+                        [
+                            "Review ownership: one CODEOWNERS handle; access rights unverified.",
+                            "Two consenting maintainers; backup completes a review and release rehearsal."
+                        ],
+                        [
+                            "Newcomer completion and return participation: no verified baseline.",
+                            "Two first contributions; invite both to a second task within 30 days."
+                        ],
+                        [
+                            "First human response: two observed values in a three-PR sample; no population baseline.",
+                            "At least 90% within three working days; report counts and pending items."
+                        ]
+                    ],
+                    "widths": [0.54, 0.46]
+                },
+                {
+                    "type": "p",
+                    "text": "Mentoring, shared practice and gradual responsibility build capability. The Open Source Way emphasizes onboarding, recognition and leadership continuity; these principles inform the plan and are not represented as assigned course readings. Measure whether contributors can act independently, rather than equating community size with sustainability. [C12]"
+                }
+            ]
+        },
+        {
+            "kicker": "03 / COMMUNITY HEALTH",
+            "title": "Measure the community we can observe",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Health Assessment • Current State"
+                },
+                {
+                    "type": "p",
+                    "text": "Local Git evidence is reproducible at HEAD 6a6e7cb2, whose newest commit is November 9. It is incomplete for December assessment. Counts use reachable commits through December 3; author-name strings are not verified unique people. Merge commits are excluded from author activity. [C3]"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Period",
+                        "Human / bot nonmerge commits",
+                        "Human author-name strings"
+                    ],
+                    "rows": [
+                        [
+                            "All reachable history",
+                            "644 / 415",
+                            "41; aliases unresolved"
+                        ],
+                        [
+                            "90 dates: Sep 5–Dec 3",
+                            "34 / 125",
+                            "6; two Mathew aliases"
+                        ],
+                        [
+                            "30 dates: Nov 4–Dec 3",
+                            "7 / 0",
+                            "3; local history ends Nov 9"
+                        ]
+                    ],
+                    "widths": [0.34, 0.36, 0.3]
+                },
+                {
+                    "type": "p",
+                    "text": "Community size: verified current product users, downloads, followers, stars, forum members and genuinely active unique people are unavailable in this assessment. Engagement is visible but narrow: recent local work includes setup repairs, scheduled emails and UI fixes, while bots account for 78.6% of 90-day nonmerge commits. These counts do not establish a large human community."
+                },
+                {
+                    "type": "h2",
+                    "text": "Response Evidence • Bounded Live Sample"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "PR • created (Chicago)",
+                        "First other-human response",
+                        "Creation to merge"
+                    ],
+                    "rows": [
+                        ["#950 • Nov 23", "18h 17m 46s", "18h 18m 07s"],
+                        ["#949 • Nov 22", "36m 09s", "36m 35s"],
+                        ["#879 • Nov 13", "None observed", "9s; self-merged"]
+                    ],
+                    "widths": [0.32, 0.35, 0.33]
+                },
+                {
+                    "type": "p",
+                    "text": "Selection: the three latest-created human-authored merged PRs returned for September 5–December 3. Response calculations exclude bots and the author and use elapsed UTC timestamps. Two reviews came from Mathew. Missing responses are not zero; this sample cannot establish typical response time or independent-review compliance. [C4]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Strengths"
+                },
+                {
+                    "type": "p",
+                    "text": "Contribution standards, issue templates, a conduct policy and architecture artifacts exist. Documented client contact and observed human reviews provide a foundation. Historical sentiment reports are positive; current community sentiment is unmeasured. [C1, C2, C4]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Opportunities for Improvement"
+                },
+                {
+                    "type": "p",
+                    "text": "Distribute review responsibility, verify private reporting contacts, simplify setup and obtain new feedback. Track participants who leave before a PR so maintainers can detect friction that commit counts miss."
+                }
+            ]
+        },
+        {
+            "kicker": "04 / CONTRIBUTOR EXPERIENCE",
+            "title": "Make the next step clear at every stage",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Contributor Journey • Discovery"
+                },
+                {
+                    "type": "p",
+                    "text": "Likely discovery routes are Open Source with SLU, the BWorks relationship and GitHub. A historical site visit and LinkedIn post are recorded; reach and conversion are unknown. Improve the README opening with the BWorks use case, current needs and contribution links. Invite a small number of relevant students or volunteers after support coverage is confirmed. [C1, C2]"
+                },
+                {
+                    "type": "h2",
+                    "text": "First Impression"
+                },
+                {
+                    "type": "p",
+                    "text": "README clearly explains donation transparency and includes Compose setup, troubleshooting and first-admin activation. Contribution and conduct guides exist. Friction includes mixed naming, historical links and unclear private-reporting contacts. The native frontend API port differs from the Compose host port; label the modes. Provide one Start Here path with prerequisites, synthetic-data expectations and a first successful task. [C1, C6]"
+                },
+                {
+                    "type": "h2",
+                    "text": "First Contribution"
+                },
+                {
+                    "type": "p",
+                    "text": "The number of available good first issues is unverified. Bug, feature and development-task templates exist; a dedicated starter-task template is absent. Assess full-stack setup as moderate to hard based on PostgreSQL, migrations, authentication and external integrations; no timed novice study was performed. There is no defensible population estimate of typical first response. [C1, C4, C6]"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Curate three starter tasks: correct an onboarding ambiguity; audit a synthetic donor journey for accessibility; repair one narrowly scoped regression test. Specify purpose, files, acceptance criteria, checks and mentor availability.",
+                        "Let contributors claim tasks or ask questions asynchronously. Provide examples of a small issue and PR and a non-code feedback route.",
+                        "Within three working days, respond with a concrete next step. Split oversized work with the contributor. Agree a check-in before reassigning inactive tasks; inactivity is not misconduct."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Ongoing Engagement"
+                },
+                {
+                    "type": "p",
+                    "text": "Thank contributors with consent, include documentation and testing, and offer a second task aligned with their interests. Progress from contribution to shadow review, scoped ownership and release rehearsal. An optional monthly learning session connects technical work to BWorks operations. Publish an asynchronous recap so time zone, disability, equipment or caring responsibilities do not determine access to decisions."
+                }
+            ]
+        },
+        {
+            "kicker": "05 / ENGAGEMENT INFRASTRUCTURE",
+            "title": "Use a few channels consistently",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Engagement Tactics • Communication Channels"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Channel",
+                        "Use and proposed response goal",
+                        "Owner"
+                    ],
+                    "rows": [
+                        [
+                            "GitHub issues / PRs",
+                            "Technical questions, bugs, proposals and review; substantive human response within three working days. Discussions not verified enabled.",
+                            "Weekly triage lead and backup."
+                        ],
+                        [
+                            "Existing team Slack",
+                            "Coordination and brief help; next scheduled working day. Summarize technical decisions in GitHub. Workspace access unverified.",
+                            "Triage lead and backup."
+                        ],
+                        [
+                            "Client email / agreed call",
+                            "Private feedback and acceptance; acknowledge within three working days or agreed client window.",
+                            "Mathew as proposed liaison until successor accepts."
+                        ]
+                    ],
+                    "widths": [0.23, 0.54, 0.23]
+                },
+                {
+                    "type": "p",
+                    "text": "The Spring agreement records stricter response expectations, without proving achievement. This proposed service goal reflects volunteer capacity. Working days mean Monday–Friday excluding announced breaks; publish absences and redirect operational problems to a verified BWorks support contact. Add no forum or chat service until existing channels have coverage. [C2]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Content and Outreach • Documentation"
+                },
+                {
+                    "type": "p",
+                    "text": "Prioritize consolidated setup, a synthetic workflow walkthrough, contribution checklist, release runbook and ownership map. Review links monthly and update guidance alongside behavior. Release notes should explain the user problem, resulting behavior and any action required."
+                },
+                {
+                    "type": "h2",
+                    "text": "Blog / Social Media"
+                },
+                {
+                    "type": "p",
+                    "text": "Propose one approved monthly update through existing SLU or BWorks channels: a workflow improvement, contributor story or scoped task. The liaison prepares it; BWorks approves client-facing material. Obtain consent before naming people or sharing photos. Posting and audience growth are future actions, not completed outreach."
+                },
+                {
+                    "type": "h2",
+                    "text": "Events and Presentations"
+                },
+                {
+                    "type": "p",
+                    "text": "Hold a client demo once per sprint and an optional monthly 30-minute onboarding session, led by a reviewer with an asynchronous recap. Use the handoff presentation to explain decisions and known limitations without promising an unsupported public launch."
+                },
+                {
+                    "type": "h2",
+                    "text": "Recognition and Rewards"
+                },
+                {
+                    "type": "p",
+                    "text": "Credit code, documentation, accessibility findings, mentoring and domain expertise in CONTRIBUTORS and release notes with permission. Offer responsibility through demonstrated readiness and explicit consent. No swag budget or payment commitment is assumed. Reward useful work and collaboration without ranking people by commits or speed."
+                }
+            ]
+        },
+        {
+            "kicker": "06 / GOVERNANCE AND SAFETY",
+            "title": "Make authority and accountability explicit",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Governance and Decision-Making • Current Model"
+                },
+                {
+                    "type": "p",
+                    "text": "The Spring agreement describes consensus with a Tech Lead tie-break, voting on process and client coordination through the lead. Fall CONTRIBUTORS names Mathew, Clarisa and Tori; CODEOWNERS contains Mathew alone. Platform permissions, branch protections and continuing client decision rights were not verified. [C1, C2]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Roles and Responsibilities"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Maintainers: proposed Mathew plus a consenting successor or backup. Coordinate triage, releases and technical quality; document actual access. BWorks decides workflow acceptance and priorities; SLU program contacts support continuity and unresolved ownership questions.",
+                        "Core contributors: people who deliver useful work, review constructively and understand privacy and operations. Grant only necessary scoped permissions after a readiness discussion.",
+                        "Contributors: anyone contributing code, docs, tests, design, translation or domain feedback; production access is unnecessary. Users: staff, volunteers and donors whose experience informs priorities without technical participation."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Evolution Plan"
+                },
+                {
+                    "type": "p",
+                    "text": "Propose one independent technical approval for ordinary changes. Access, schema and architecture changes also need a decision record, focused failure-case evidence and BWorks operational acceptance. Request an additional SLU/specialist review when risk exceeds the pair’s expertise; narrow or defer changes beyond available review capacity. Record disagreements and alternatives; the lead resolves technical deadlock after input. Add a maintainer group when sustained participation warrants explicit terms and succession."
+                },
+                {
+                    "type": "h2",
+                    "text": "Code of Conduct and Moderation • Code of Conduct"
+                },
+                {
+                    "type": "p",
+                    "text": "Status: published in CODE_OF_CONDUCT.md. It prohibits harassment, threats, privacy violations and disruption, and permits warnings or blocking. Its private-issue/email reporting direction lacks a verified README contact. Publish two willing contacts and a tested confidential route before broader recruitment. Never require a public incident report. [C7]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Moderation Guidelines"
+                },
+                {
+                    "type": "p",
+                    "text": "For spam, hide or remove content using actual permissions and record the reason. For inappropriate behavior, preserve essential evidence privately, acknowledge within two working days as a proposed goal, and assess proportionate action. A reported maintainer recuses; the second contact or SLU liaison handles review and appeals. Give a clear outcome and follow-up date without disclosing private reports. Escalate credible threats through appropriate organizational or platform routes. Repair the malformed security-policy link and verify vulnerability reporting separately. [C7]"
+                }
+            ]
+        },
+        {
+            "kicker": "07 / ONBOARDING AND DOCUMENTATION",
+            "title": "Turn guidance into a tested path",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Onboarding and Documentation • Contributor Documentation"
+                },
+                {
+                    "type": "table",
+                    "headers": ["Resource", "Observed status and next action"],
+                    "rows": [
+                        [
+                            "README / CONTRIBUTING",
+                            "Present; consolidate entry path, exact commands and support contact."
+                        ],
+                        [
+                            "Developer setup",
+                            "Present; label Compose versus native modes and rehearse with a newcomer."
+                        ],
+                        [
+                            "Architecture documentation",
+                            "Present in docs/system-designs; current/proposed distinction explicit. Refresh for target release."
+                        ],
+                        [
+                            "Style / testing guide",
+                            "Prettier and service tests exist; publish exact commands and external-service mock expectations."
+                        ],
+                        [
+                            "Release process",
+                            "Build workflows exist; a complete release/rollback runbook is not demonstrated. Write and rehearse it."
+                        ]
+                    ],
+                    "widths": [0.3, 0.7]
+                },
+                {
+                    "type": "h2",
+                    "text": "Issue and PR Templates"
+                },
+                {
+                    "type": "p",
+                    "text": "Bug, feature and development-task templates are present; a dedicated good-first-issue template is absent. The PR template asks what, why, how and screenshots, without a completed verification checklist. Add user impact, evidence, checks run and relevant documentation updates. Request screenshots only for visual changes. [C1]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Onboarding Resources"
+                },
+                {
+                    "type": "p",
+                    "text": "Getting-started guidance exists but needs consolidation. A maintained video walkthrough, recurring office hours and formal mentorship program were not verified. Propose a text-first synthetic walkthrough, optional captioned recording and monthly help slot only with mentor capacity. Text must remain sufficient without live attendance or video."
+                },
+                {
+                    "type": "h2",
+                    "text": "Minimum Successful Rehearsal"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "A newcomer follows a clean checkout with approved test configuration and no production data. Record blockers and elapsed setup time; a 60-minute goal is a hypothesis to test.",
+                        "Run npm test --prefix server and npm test --prefix client-app as relevant, plus npm run prettier:check at the root. There is no root npm test script. These are verification instructions, not claims of application checks performed for this strategy.",
+                        "Walk through synthetic registration/account activation, intake, status submission/review and donor visibility with a mentor. Check permissions and image/email behavior without sharing live data or credentials.",
+                        "Submit one small contribution with clear acceptance criteria; the mentor corrects failed instructions before the next session."
+                    ]
+                },
+                {
+                    "type": "p",
+                    "text": "Keep starter work independent of live Azure, SMTP and AI credentials where practical. Existing contribution guidance requires mocked integrations; validate that path rather than claiming every feature works offline. [C1, C6]"
+                }
+            ]
+        },
+        {
+            "kicker": "08 / STRATEGIC EXECUTION",
+            "title": "Build a rhythm that survives the semester",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Building Activities • Regular Rhythms"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Weekly triage: 30 minutes, rotating between two maintainers; acknowledge requests, assign reviewers and inspect aging work. Publish availability and unresolved handover items.",
+                        "Sprint demo: 30 minutes every two weeks, liaison plus BWorks representative; show a workflow and record the decision after removing private details.",
+                        "Monthly onboarding: optional 30-minute help session with a mentor and asynchronous route. Monthly health review: inspect delays, participation and workload, then change one practice."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Special Events"
+                },
+                {
+                    "type": "p",
+                    "text": "Use an end-of-cohort handoff demonstration for BWorks and incoming maintainers with synthetic data and recorded acceptance results. Propose a small contribution workshop in days 31–60 only if mentors can support three tasks. No conference, Hacktoberfest campaign or public event is claimed or required."
+                },
+                {
+                    "type": "h2",
+                    "text": "90-Day Action Plan"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Window",
+                        "Actions and proposed owner",
+                        "Completion evidence"
+                    ],
+                    "rows": [
+                        [
+                            "Days 1–14",
+                            "Mathew confirms successor, backup and liaison, reporting and access routes. Clarisa/Tori, subject to consent, rehearse setup and curate starter tasks.",
+                            "Accepted owners; setup blockers; three issues with mentors."
+                        ],
+                        [
+                            "Days 15–30",
+                            "Reviewer pair publishes checks, boundaries and runbook. Liaison schedules client feedback.",
+                            "Two review walkthroughs; dated client decision."
+                        ],
+                        [
+                            "Days 31–60",
+                            "Mentors support two first contributions, one non-code, then invite a second task.",
+                            "Completed artifacts, optional feedback and complete response records."
+                        ],
+                        [
+                            "Days 61–90",
+                            "Incoming leads run release/rollback rehearsal and review capacity with BWorks.",
+                            "Observed rehearsal, updated risks and next-quarter owners."
+                        ]
+                    ],
+                    "widths": [0.17, 0.53, 0.3]
+                },
+                {
+                    "type": "p",
+                    "text": "Day 1 means acceptance of this plan: successor availability and client review are unconfirmed. These tasks support the Product Strategy’s safe workflows, usability and handoff priorities. Prefer a useful documentation repair or permission-boundary test over recruitment that adds an unsupported queue."
+                },
+                {
+                    "type": "callout",
+                    "title": "Execution rule",
+                    "text": "If either maintainer cannot cover the next two weeks, reduce outreach and assign support windows. Keep issue intake open with honest expectations and prioritize operational continuity over new events."
+                }
+            ]
+        },
+        {
+            "kicker": "09 / SUSTAINABILITY AND HANDOFF",
+            "title": "Transfer capability as well as files",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Sustainability and Handoff • Long-term Maintenance"
+                },
+                {
+                    "type": "p",
+                    "text": "Maintain a client-aligned core with two consenting stewards and SLU continuity support. One person must not be the only route to review, deployment access or recovery. BWorks should confirm hosting, spending, data and incident ownership; a GitHub account does not establish these responsibilities. [C1, C8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Succession Planning"
+                },
+                {
+                    "type": "p",
+                    "text": "Documentation covers purpose, setup and architecture; release ownership, contacts and operational rehearsal remain incomplete or unverified. Transfer migrations and restore, media, SMTP, AI fallback, activation, authorization and status-review semantics. A future maintainer is ready after explaining known risks, reviewing a change, running a synthetic workflow and completing supervised recovery."
+                },
+                {
+                    "type": "h2",
+                    "text": "Handoff Plan"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "Record the target commit, release status, unresolved risks and BWorks acceptance questions. Reconcile newer remote changes with the local November 9 snapshot before adopting the runbook.",
+                        "Inventory repository, CI, hosting, database, media and email access. Transfer privately through approved channels; verify the successor can use it, remove obsolete access and rotate credentials where appropriate. Never record values in documents.",
+                        "From a clean checkout run npm test --prefix server, npm test --prefix client-app and npm run prettier:check; record failures and environment. Demonstrate intake, review and donor visibility with synthetic data.",
+                        "Restore a non-production database; rehearse release/rollback, media access and notification failure. Record observed results and explain approval/visibility limitations.",
+                        "Incoming leads run the final session and next triage rotation. Obtain explicit maintainer and BWorks acceptance; record capacity gaps and request SLU support."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Resource Requirements • Time Commitment"
+                },
+                {
+                    "type": "p",
+                    "text": "Assumption: two maintainers share five hours weekly—2.5 hours responding to issues/PRs, one hour mentoring/triage, one hour documentation/content and 0.5 hour measurement/liaison work. Feature development and urgent incidents need separate capacity. Client participation and operational coverage require agreement."
+                },
+                {
+                    "type": "h2",
+                    "text": "Tools and Services"
+                },
+                {
+                    "type": "p",
+                    "text": "Use existing GitHub, CI and approved communication tools; no paid community platform is proposed. Hosting, PostgreSQL, Azure, SMTP and Gemini may incur product costs; no budget was verified. Assign an owner to check bills, account continuity and cost commitments before handoff."
+                }
+            ]
+        },
+        {
+            "kicker": "10 / RISKS AND ITERATION",
+            "title": "Use evidence to change the plan",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Risks and Mitigation"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Risk • impact / probability",
+                        "Mitigation and decision trigger"
+                    ],
+                    "rows": [
+                        [
+                            "Maintainer loss • High / High",
+                            "Name a backup and rehearse handoff. Below two consenting stewards, stop recruitment campaigns and request program support."
+                        ],
+                        [
+                            "Review overload • High / Medium",
+                            "Limit mentored tasks to three. If more than 10% exceed three working days at two reviews, cut outreach and simplify scope."
+                        ],
+                        [
+                            "Privacy or access failure • High / Medium",
+                            "Use synthetic data; verify confidential routes and permissions. Route credible incidents privately to responsible owners."
+                        ],
+                        [
+                            "Onboarding abandonment • Medium / Medium",
+                            "Observe setup and offer non-code paths. Repeated blocker for two newcomers: fix guidance before inviting more."
+                        ],
+                        [
+                            "Weak interest or misleading metrics • Medium / Medium",
+                            "Recruit for needs; separate bots/aliases. No first-task completion by day 60: ask willing participants and redesign tasks."
+                        ]
+                    ],
+                    "widths": [0.34, 0.66]
+                },
+                {
+                    "type": "h2",
+                    "text": "Measurement and Iteration • How We Will Track Progress"
+                },
+                {
+                    "type": "p",
+                    "text": "Weekly, record new human requests, first substantive other-human responses, unanswered items, task stage and mentor workload. Measure creation-to-response separately from creation-to-merge. CHAOSS recommends excluding automated responses. Track elapsed hours and three-working-day attainment using the announced calendar; publish counts and missing data alongside medians. [C11]"
+                },
+                {
+                    "type": "p",
+                    "text": "Monthly, compare first-task completion, second contributions within 30 days, blockers, reviewer coverage and optional feedback. Count documentation, testing and domain contributions. Collect only information needed for improvement, avoid inferring demographics from profiles and do not rank volunteers. Report product adoption separately from software contributions."
+                },
+                {
+                    "type": "p",
+                    "text": "Review strategy monthly and at handoff. Repeated response misses change capacity or intake; setup failures change instructions; client concerns change the product backlog. By day 30, ask two willing newcomers and one staff representative for feedback. These are planned conversations, not completed research. Assign an owner and review date to each resulting decision."
+                },
+                {
+                    "type": "h2",
+                    "text": "Retrospective Questions"
+                },
+                {
+                    "type": "p",
+                    "text": "Are we attracting people with relevant skills and interests? Are first contributions easier? Do users and contributors feel heard, and what evidence supports that? Are we responsive enough? Which helpful practices should continue? Which activities consume effort without improving participation or BWorks outcomes? Record disagreement as well as decisions so the next cohort understands the trade-offs."
+                }
+            ]
+        },
+        {
+            "kicker": "11 / APPENDIX",
+            "title": "Feedback, comparisons and strategic decisions",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "Community Member Feedback"
+                },
+                {
+                    "type": "p",
+                    "text": "Compiled documentation reports client requests for rapid status/photo updates, controlled visibility, notification batching and access tiers, plus a BWorks site visit. The February retrospective identifies documentation and review-timing problems; Sprints 3–4 again identifies documentation weakness. These are historical reports, not new interviews or current satisfaction. The reported 24-hour PR average and 4.5/5 satisfaction lack underlying records in this checkout. [C2, C5]"
+                },
+                {
+                    "type": "p",
+                    "text": "Fall evolution includes setup repairs (September 10), contributor recognition (September 28), architecture artifacts (October 19), and workflow/UI repairs. The live sample documents two other-human review responses beyond the local snapshot. No separate Community Building Checkpoint, current raw survey, course-reading list or draft-review comments was supplied; incorporation of those missing materials cannot be claimed. [C3, C4, C8]"
+                },
+                {
+                    "type": "h2",
+                    "text": "Competitive Community Analysis"
+                },
+                {
+                    "type": "table",
+                    "headers": [
+                        "Comparable community",
+                        "Observed practice and local adaptation"
+                    ],
+                    "rows": [
+                        [
+                            "Snipe-IT",
+                            "Official guidance welcomes first-timers, asks for focused branches and discussion before new features. Adapt a scoped task and issue conversation; its branch target and support scale do not apply here. [C13]"
+                        ],
+                        [
+                            "CiviCRM",
+                            "Official guidance links use cases, issue discussion, documentation, tests and review history. Adapt a concise checklist and traceable decisions; its broader infrastructure is not a staffing model. [C14]"
+                        ]
+                    ],
+                    "widths": [0.23, 0.77]
+                },
+                {
+                    "type": "h2",
+                    "text": "Community Decision Log • Proposed December 3, 2026"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "C-D1: Establish two stewards before broad recruitment because concentrated ownership and cohort turnover threaten continuity. Review at handoff.",
+                        "C-D2: Keep GitHub and existing channels. Add a forum only with demonstrated demand and a named moderator.",
+                        "C-D3: Use a three-working-day response goal within five shared hours. Earlier stricter expectations were not verified outcomes. Review after 30 days of complete data.",
+                        "C-D4: Count non-code work; separate bots, aliases and missing responses. Raw commits cannot establish health. Review monthly.",
+                        "C-D5: Invite private workflow feedback through the client liaison and publish sanitized technical rationale. Review after each client demo."
+                    ]
+                }
+            ]
+        },
+        {
+            "kicker": "12 / APPENDIX • EVIDENCE REGISTER",
+            "title": "Appendix — Project Evidence",
+            "blocks": [
+                {
+                    "type": "p",
+                    "text": "Local paths refer to repository https://github.com/oss-slu/material-derailleur at snapshot 6a6e7cb22ab8f691849461912da7c21c831aab19. Public sources were consulted December 3, 2026. Bracketed references identify evidence; new commitments remain proposals until accepted."
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[C1] CONTRIBUTORS.md:5–9; .github/CODEOWNERS:1; CONTRIBUTING.md:5–64; .github/ISSUE_TEMPLATE/{bug_report,feature_request,development-task}.md; .github/pull_request_template.md. Roster, ownership and contribution infrastructure.",
+                        "[C2] Material_Donor_Documentation.md:201–268 (agreement); 313–386 (reported requirements); 549–583 (historical metrics); 683–779 (retrospective/site visit). Compiled historical evidence; chronology inconsistent; raw records unreviewed.",
+                        "[C3] source/measure_repository.py and source/repository_metrics.json beside these strategies. Run python3 docs/strategies/source/measure_repository.py. Committer-time filtering, two-parent merge exclusion, bot-name filtering. The 30-date figure uses the same log from November 4, 00:00 Chicago, to December 4, 00:00, exclusive.",
+                        "[C4] Live metadata and combined comments/reviews: https://github.com/oss-slu/material-derailleur/pull/950 ; https://github.com/oss-slu/material-derailleur/pull/949 ; https://github.com/oss-slu/material-derailleur/pull/879 . Selection and limits on page 3.",
+                        "[C5] docs/metrics-report-sprint3-4.md:41–97, 257–309. Historical activity and documentation actions; not current testing or community measurement.",
+                        "[C6] README.md; client-app/README.md; server/README.md; package.json scripts in root and both services. Setup and verification instructions.",
+                        "[C7] CODE_OF_CONDUCT.md:18–35; Security_Policy.md:5–8. Reporting and enforcement; contacts require verification.",
+                        "[C8] docs/system-designs/README.md:19–27; source-map.md:40–74. Current/proposed workflow boundaries. Commits 9a9e21e8, def0922e, 177dd111 support Fall evolution.",
+                        "[C9] .github/workflows/: service CI, formatting and approval/automerge workflows; .github/workflows/test.yml; .github/dependabot.yml. Configurations do not prove successful runs or enforced rules."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Operational Issues to Carry Forward"
+                },
+                {
+                    "type": "p",
+                    "text": "Before relying on CI, retire the obsolete .github/workflows/test.yml after replacing necessary checks, and remediate its tracked login credential through the responsible owner. Reconcile dependency policy: zero open-PR limits coexist with approval/automerge workflows. Verify intended behavior and successful checks rather than inferring health from bot activity. [C9]"
+                }
+            ]
+        },
+        {
+            "kicker": "13 / APPENDIX • REFERENCES AND LIMITS",
+            "title": "Appendix — Frameworks and Evidence Boundaries",
+            "blocks": [
+                {
+                    "type": "h2",
+                    "text": "External Sources and Assessment Criteria"
+                },
+                {
+                    "type": "bullets",
+                    "items": [
+                        "[C10] Supplied Community Strategy.pdf, pages 1–3, and Open Source with SLU, Appendix C §4: https://github.com/oss-slu/handbook_tech_lead/blob/main/C.%20Templates.md . Retrieved file blob 10512f3d4da5296947b3e63fd44e644474b98b5c. Template and evaluation criteria.",
+                        "[C11] CHAOSS, Time to First Response: https://www.chaoss.community/kb/metric-time-to-first-response/ .",
+                        "[C12] The Open Source Way, Essentials of Building a Community: https://guidebook.theopensourceway.org/getting-started/essentials-of-building-a-community .",
+                        "[C13] Snipe-IT, Contributing Overview: https://snipe-it.readme.io/docs/contributing-overview .",
+                        "[C14] CiviCRM, How to Contribute: https://docs.civicrm.org/dev/en/latest/core/contributing/ ."
+                    ]
+                },
+                {
+                    "type": "h2",
+                    "text": "Evidence Boundaries"
+                },
+                {
+                    "type": "p",
+                    "text": "No production usage, complete live community census, full response-time population, current sentiment survey or stakeholder approval was established. Historical reports and a three-PR sample cannot supply those missing measures. Reconcile the target release, confirm owner commitments and collect the baseline at the first planned review."
+                },
+                {
+                    "type": "h2",
+                    "text": "Template Coverage"
+                },
+                {
+                    "type": "p",
+                    "text": "Executive Summary and Community Vision (1); Target Community Members (2); Community Health Assessment (3); Contributor Journey (4); Community Engagement Tactics (5); Governance and Decision-Making / Code of Conduct and Moderation (6); Onboarding and Documentation (7); Community Building Activities (8); Sustainability and Handoff / Resource Requirements (9); Risks and Mitigation / Measurement and Iteration (10); Appendix: feedback, comparisons, decision log and evidence (11–13)."
+                },
+                {
+                    "type": "callout",
+                    "title": "How to Evolve the Strategy",
+                    "text": "Use the accompanying Product Strategy to select meaningful contribution opportunities. Review this plan monthly with workload and participation evidence, preserve the decision rationale and record a new version/date when commitments change."
+                }
+            ]
+        }
+    ]
+}

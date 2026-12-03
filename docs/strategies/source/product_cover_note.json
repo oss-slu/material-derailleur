@@ -1,0 +1,26 @@
+{
+    "kicker": "PRODUCT STRATEGY / COVER NOTE",
+    "title": "Product Strategy — Cover Note",
+    "blocks": [
+        {
+            "type": "p",
+            "text": "December 3, 2026 • Material Derailleur / BWorks • Version 1.0"
+        },
+        {
+            "type": "p",
+            "text": "This strategy develops the product material in Material_Donor_Documentation.md using the supplied final-deliverable rubric and Appendix C §3. It connects recorded requests for faster intake, controlled donor updates, access tiers and inventory visibility to a sequenced plan and explicit acceptance evidence."
+        },
+        {
+            "type": "bullets",
+            "items": [
+                "Clarifies the current implementation: scheduled email exists, while staged transactional approval and a durable outbox remain proposals. It corrects earlier claims of a strict four-stage lifecycle, complete auditing and universal pre-approved donor photos.",
+                "Adds a reconstructed opportunity tree, proposed assumption tests, a bounded BWorks adoption plan, decision rules and a 90-day roadmap organized around dependable records before expansion.",
+                "Separates historical metrics and aspirations, including the earlier 40% time-reduction goal, from measured outcomes. It adds source references, release gates, integration risks and concrete maintainer handoff guidance."
+            ]
+        },
+        {
+            "type": "p",
+            "text": "The repository’s recorded client feedback and retrospective lessons informed these changes. No separate instructor feedback on a strategy draft was supplied, and this cover note does not claim such feedback was addressed. Direct donor research, fresh task baselines, meeting chronology and stakeholder acceptance of the proposed priorities remain to be confirmed. No application code was changed or assignment submitted."
+        }
+    ]
+}

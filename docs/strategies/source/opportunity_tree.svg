@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="930" viewBox="0 0 1500 930">
+<title>Opportunity Solution Tree reconstructed from repository evidence</title>
+<rect width="1500" height="930" fill="white"/>
+<text x="750" y="39" font-family="DejaVu Sans, sans-serif" font-size="33" font-weight="bold" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Opportunity Solution Tree • reconstructed from repository evidence</text>
+<rect x="125" y="93" width="1250" height="114" rx="17" fill="#176F73" stroke="#176F73" stroke-width="2"/>
+<text x="750" y="149" font-family="DejaVu Sans, sans-serif" font-size="38" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="central">Dependable donation journeys with less staff effort</text>
+<polyline points="750,207 750,242" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="270,242 1230,242" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="270,242 270,278" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="270,420 270,454" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="270,668 270,706" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="750,242 750,278" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="750,420 750,454" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="750,668 750,706" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="1230,242 1230,278" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="1230,420 1230,454" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<polyline points="1230,668 1230,706" fill="none" stroke="#A7BFBE" stroke-width="3"/>
+<rect x="45" y="278" width="450" height="142" rx="15" fill="#ECF6F4" stroke="#A7BFBE" stroke-width="2"/>
+<text x="270" y="315" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Find and update</text>
+<text x="270" y="354" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold" fill="#183B4A" text-anchor="middle" dominant-baseline="central">items quickly</text>
+<text x="270" y="395" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#526974" text-anchor="middle" dominant-baseline="central">Client notes §4</text>
+<rect x="45" y="454" width="450" height="214" rx="15" fill="white" stroke="#A7BFBE" stroke-width="2"/>
+<text x="270" y="480" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" fill="#176F73" text-anchor="middle" dominant-baseline="central">EXISTING • lookup</text>
+<text x="270" y="514" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Scan / exact ID +</text>
+<text x="270" y="549" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">focused filters</text>
+<text x="270" y="594" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" fill="#176F73" text-anchor="middle" dominant-baseline="central">PROPOSED • intake</text>
+<text x="270" y="628" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Streamlined phone intake</text>
+<polyline points="65,571 475,571" fill="none" stroke="#DCE7E7" stroke-width="2"/>
+<rect x="45" y="706" width="450" height="112" rx="15" fill="#F4F6F8" stroke="#D5DFE4" stroke-width="2"/>
+<text x="270" y="727" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#526974" text-anchor="middle" dominant-baseline="central">PROPOSED VALIDATION</text>
+<text x="270" y="772" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Time 10 staff tasks</text>
+<rect x="525" y="278" width="450" height="142" rx="15" fill="#ECF6F4" stroke="#A7BFBE" stroke-width="2"/>
+<text x="750" y="315" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Trust inventory and</text>
+<text x="750" y="354" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold" fill="#183B4A" text-anchor="middle" dominant-baseline="central">donor visibility</text>
+<text x="750" y="395" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#526974" text-anchor="middle" dominant-baseline="central">Client notes §4 / §9</text>
+<rect x="525" y="454" width="450" height="214" rx="15" fill="white" stroke="#A7BFBE" stroke-width="2"/>
+<text x="750" y="480" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" fill="#176F73" text-anchor="middle" dominant-baseline="central">PROPOSED • publication</text>
+<text x="750" y="514" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Staged review +</text>
+<text x="750" y="549" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">API filtering</text>
+<text x="750" y="594" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" fill="#176F73" text-anchor="middle" dominant-baseline="central">PROPOSED • stock visibility</text>
+<text x="750" y="628" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Reconciled inventory counts</text>
+<polyline points="545,571 955,571" fill="none" stroke="#DCE7E7" stroke-width="2"/>
+<rect x="525" y="706" width="450" height="112" rx="15" fill="#F4F6F8" stroke="#D5DFE4" stroke-width="2"/>
+<text x="750" y="727" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#526974" text-anchor="middle" dominant-baseline="central">PROPOSED VALIDATION</text>
+<text x="750" y="762" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Reconcile 30 items;</text>
+<text x="750" y="796" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">reject a status</text>
+<rect x="1005" y="278" width="450" height="142" rx="15" fill="#ECF6F4" stroke="#A7BFBE" stroke-width="2"/>
+<text x="1230" y="315" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Receive meaningful,</text>
+<text x="1230" y="354" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="bold" fill="#183B4A" text-anchor="middle" dominant-baseline="central">controlled updates</text>
+<text x="1230" y="395" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#526974" text-anchor="middle" dominant-baseline="central">Client notes §4</text>
+<rect x="1005" y="454" width="450" height="214" rx="15" fill="white" stroke="#A7BFBE" stroke-width="2"/>
+<text x="1230" y="480" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" fill="#176F73" text-anchor="middle" dominant-baseline="central">EXTEND EXISTING • email</text>
+<text x="1230" y="514" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Preference-aware</text>
+<text x="1230" y="549" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">scheduling</text>
+<text x="1230" y="594" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" fill="#176F73" text-anchor="middle" dominant-baseline="central">EXISTING • donor portal</text>
+<text x="1230" y="628" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Donor timeline / self-service</text>
+<polyline points="1025,571 1435,571" fill="none" stroke="#DCE7E7" stroke-width="2"/>
+<rect x="1005" y="706" width="450" height="112" rx="15" fill="#F4F6F8" stroke="#D5DFE4" stroke-width="2"/>
+<text x="1230" y="727" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#526974" text-anchor="middle" dominant-baseline="central">PROPOSED VALIDATION</text>
+<text x="1230" y="762" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">Observe 5 donor tasks;</text>
+<text x="1230" y="796" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="normal" fill="#183B4A" text-anchor="middle" dominant-baseline="central">simulate send failure</text>
+<text x="750" y="863" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="normal" fill="#526974" text-anchor="middle" dominant-baseline="central">Proposed tree and tests • opportunities supported by client summaries</text>
+<text x="750" y="901" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#526974" text-anchor="middle" dominant-baseline="central">Outcomes not yet measured • email preferences and reliable delivery still need work</text>
+</svg>

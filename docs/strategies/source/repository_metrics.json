@@ -1,0 +1,130 @@
+{
+    "assessment_date": "2026-12-03",
+    "timezone": "America/Chicago",
+    "head_sha": "6a6e7cb22ab8f691849461912da7c21c831aab19",
+    "head_committer_time": "2026-11-09T13:31:10-06:00",
+    "is_shallow_repository": false,
+    "recent_start_inclusive": "2026-09-05T00:00:00-05:00",
+    "last_30_start_inclusive": "2026-11-04T00:00:00-06:00",
+    "cutoff_exclusive": "2026-12-04T00:00:00-06:00",
+    "method": {
+        "scope": "All commits reachable from local HEAD, filtered by committer timestamp",
+        "command": "git log HEAD --format=%H%x09%ct%x09%an%x09%P",
+        "merge_definition": "Two or more parents; excluded from author activity counts",
+        "bot_definition": "Case-insensitive [bot] in author name, or a listed conventional name",
+        "conventional_bot_names": [
+            "dependabot",
+            "dependabot-preview",
+            "github-actions",
+            "web-flow"
+        ],
+        "identity_normalization": "None; author-name strings are not unique people"
+    },
+    "all_history_through_cutoff": {
+        "all_commits": 1730,
+        "merge_commits": 671,
+        "nonmerge_commits": 1059,
+        "human_name_nonmerge_commits": 644,
+        "bot_nonmerge_commits": 415,
+        "human_author_name_string_count": 41,
+        "human_author_name_strings": {
+            "Abhi Stephen Rokkam": 1,
+            "Abhi-Stephen": 3,
+            "AyoAwodeyi": 12,
+            "Ayush": 1,
+            "Brijitha1609": 1,
+            "Chirag Gupta": 5,
+            "Clarisa-A": 7,
+            "Deepak": 4,
+            "Gayatrinj": 24,
+            "GitCole": 76,
+            "Jack Crane": 1,
+            "Joseph Hansen": 127,
+            "Kysen Krishnaswamy": 5,
+            "Lalith Adithya Reddy Avuthu": 2,
+            "MATHEW-SHERENI": 32,
+            "Mathew Shereni": 3,
+            "Michael Hosamani": 4,
+            "Ravali-Maddela": 5,
+            "Sai Kiran Beeram": 2,
+            "SaiKiran0407": 45,
+            "Sarvesh-7777": 15,
+            "Sharath": 1,
+            "Sharath-Devadiga": 1,
+            "Siri Chandana": 1,
+            "SiriChandanaGarimella": 11,
+            "Vinay Billa": 23,
+            "adhampton110": 20,
+            "alar12": 21,
+            "anjaliputta": 37,
+            "dracpak": 8,
+            "karthikMangineni": 1,
+            "krishnakanth-slu": 3,
+            "mathew": 3,
+            "miabu-pashh": 35,
+            "moshrefizadeh": 4,
+            "saidugyala": 32,
+            "shravan kalambe": 1,
+            "twillis8": 32,
+            "unknown": 8,
+            "yashgurav": 2,
+            "yrlmanoharreddymeda": 25
+        },
+        "bot_author_name_strings": {
+            "codefair-io[bot]": 4,
+            "dependabot[bot]": 411
+        },
+        "bot_share_of_nonmerge_percent": 39.19,
+        "earliest_committer_time": "2024-02-06T22:39:38-06:00",
+        "latest_committer_time": "2026-11-09T13:31:10-06:00"
+    },
+    "recent_90_calendar_days": {
+        "all_commits": 316,
+        "merge_commits": 157,
+        "nonmerge_commits": 159,
+        "human_name_nonmerge_commits": 34,
+        "bot_nonmerge_commits": 125,
+        "human_author_name_string_count": 6,
+        "human_author_name_strings": {
+            "AyoAwodeyi": 1,
+            "Clarisa-A": 7,
+            "Kysen Krishnaswamy": 5,
+            "MATHEW-SHERENI": 7,
+            "Mathew Shereni": 3,
+            "twillis8": 11
+        },
+        "bot_author_name_strings": {
+            "dependabot[bot]": 125
+        },
+        "bot_share_of_nonmerge_percent": 78.62,
+        "earliest_committer_time": "2026-09-09T21:35:59-05:00",
+        "latest_committer_time": "2026-11-09T13:31:10-06:00"
+    },
+    "recent_30_calendar_days": {
+        "all_commits": 25,
+        "merge_commits": 18,
+        "nonmerge_commits": 7,
+        "human_name_nonmerge_commits": 7,
+        "bot_nonmerge_commits": 0,
+        "human_author_name_string_count": 3,
+        "human_author_name_strings": {
+            "AyoAwodeyi": 1,
+            "Clarisa-A": 1,
+            "twillis8": 5
+        },
+        "bot_author_name_strings": {},
+        "bot_share_of_nonmerge_percent": 0.0,
+        "earliest_committer_time": "2026-11-06T11:40:32-06:00",
+        "latest_committer_time": "2026-11-09T13:31:10-06:00"
+    },
+    "commits_excluded_after_cutoff": 0,
+    "live_response_metrics": null,
+    "warnings": [
+        "Aliases can represent the same person; do not label author-name counts as unique contributors.",
+        "Local HEAD can be stale and does not represent current remote activity; no fetch is performed.",
+        "Commits are not PRs, reviews, issue responses, membership, or measures of community inclusion.",
+        "No live response or merge-duration metrics are computed by this script; GitHub timestamps are required.",
+        "Dates refer to committer times, which can differ from author times or original contribution dates.",
+        "The recent period covers 90 Chicago calendar dates; daylight-saving transitions affect elapsed hours."
+    ]
+}
