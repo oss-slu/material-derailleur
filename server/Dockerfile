@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma/
@@ -6,6 +6,16 @@ RUN npm install --no-audit --no-fund \
  && npx prisma generate \
  && npm cache clean --force \
  && rm -rf /tmp/* /root/.npm
+RUN node -e 'const fs=require("fs"),p=require("path"),N=5,nm="/app/node_modules",sz=d=>{const s=fs.lstatSync(d);return s.isDirectory()?fs.readdirSync(d).reduce((a,f)=>a+sz(p.join(d,f)),0):s.size};fs.rmSync(p.join(nm,".cache"),{recursive:true,force:true});const entries=[];for(const d of fs.readdirSync(nm)){const full=p.join(nm,d);if(d.startsWith("@")&&fs.lstatSync(full).isDirectory()){for(const c of fs.readdirSync(full))entries.push(p.join(d,c));}else entries.push(d);}const b=Array.from({length:N},(_,i)=>({dir:`/opt/nm${i+1}`,bytes:0}));b.forEach(x=>fs.mkdirSync(x.dir,{recursive:true}));entries.map(e=>({e,bytes:sz(p.join(nm,e))})).sort((x,y)=>y.bytes-x.bytes).forEach(({e,bytes})=>{b.sort((x,y)=>x.bytes-y.bytes);const dst=p.join(b[0].dir,e);fs.mkdirSync(p.dirname(dst),{recursive:true});fs.renameSync(p.join(nm,e),dst);b[0].bytes+=bytes;});console.log("server layers:",b.map((x,i)=>`nm${i+1}:${(x.bytes/1048576).toFixed(1)}MB`).join(" "));'
+
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+COPY --from=builder /opt/nm1 /app/node_modules/
+COPY --from=builder /opt/nm2 /app/node_modules/
+COPY --from=builder /opt/nm3 /app/node_modules/
+COPY --from=builder /opt/nm4 /app/node_modules/
+COPY --from=builder /opt/nm5 /app/node_modules/
 COPY . .
 EXPOSE 5050
 CMD ["npm", "run", "dev:docker"]
