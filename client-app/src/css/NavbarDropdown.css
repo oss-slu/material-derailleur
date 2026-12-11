@@ -129,3 +129,17 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
+
+/* Hamburger toggler on the navy bar: Bootstrap's default dark icon and border
+   are almost invisible against #1a3148 (issue #1006). White SVG via the
+   Bootstrap 5.3 custom property, lighter border, and a visible focus state. */
+.custom-navbar .navbar-toggler {
+    --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.6);
+    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.custom-navbar .navbar-toggler:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.4);
+}
